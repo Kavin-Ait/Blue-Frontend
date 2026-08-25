@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
-const API_URL = "/api";
+const API_URL = "";
 
 function App() {
   const [page, setPage] = useState("login");
