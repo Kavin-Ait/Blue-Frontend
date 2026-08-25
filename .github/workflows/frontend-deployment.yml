@@ -23,7 +23,7 @@ jobs:
           script: |
             set -e
 
-            cd /home/ubuntu/3tier-frontend
+            cd /home/ubuntu/taskmanager-frontend
 
             echo "Pulling latest main branch..."
             git pull --ff-only origin main
