@@ -1,0 +1,51 @@
+name: Frontend Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Frontend to EC2
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+
+        run: |
+          set -e
+
+          mkdir -p ~/.ssh
+
+          echo "$SERVER_SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+
+          ssh-keyscan -p "$SERVER_PORT" "$SERVER_HOST" >> ~/.ssh/known_hosts
+
+          ssh -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" << 'EOF'
+            set -e
+
+            cd /home/ubuntu/3tier-frontend
+
+            echo "Pulling latest main branch..."
+            git pull --ff-only origin main
+
+            echo "Building frontend..."
+            docker compose -f docker-compose.frontend.yml build --no-cache
+
+            echo "Starting frontend..."
+            docker compose -f docker-compose.frontend.yml up -d
+
+            echo "Checking frontend container..."
+            docker ps
+
+            echo "Frontend deployment completed"
+          EOF
