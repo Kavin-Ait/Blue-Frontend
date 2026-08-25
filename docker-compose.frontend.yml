@@ -1,0 +1,12 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: taskmanager-frontend
+
+    restart: unless-stopped
+
+    ports:
+      - "3000:80"
