@@ -253,7 +253,7 @@ function App() {
             </div>
 
             <div>
-              <h1>TaskFlow!</h1>
+              <h1>Task Flow !</h1>
               <span>Smart task management</span>
             </div>
           </div>
